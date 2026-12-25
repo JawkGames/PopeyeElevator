@@ -1,4 +1,4 @@
-export const WIDTH=9.4, EDGE=4.7, STEP=2.3;
+export const WIDTH=11.2, EDGE=WIDTH/2, STEP=3.60, X_SCALE=WIDTH/9.4;
 export const WORLDS=[
 {name:"Harbor Cargo",subtitle:"Save the stolen spinach cargo",sky:"#83c9ec",fog:"#b3dcdf",ambient:"#e5ceaa",deck:"#a56838",trim:"#bf763c",metal:"#406071",hazard:"#8a492a",water:"#1a728e",kind:"barrel",boss:"Dock Wrecker"},
 {name:"Copper Foundry",subtitle:"Stop the runaway machinery",sky:"#492e33",fog:"#87574d",ambient:"#ffc993",deck:"#745247",trim:"#a84931",metal:"#383c43",hazard:"#ef9730",water:"#a34e26",kind:"gear",boss:"Copper Goliath"},
@@ -20,21 +20,21 @@ export function levelFor(index) {
  const flip=world%2?-1:1;
  // Six independently authored routes, with alternating freight lifts and maintenance ladders.
  const route=[...scheme.l, stage%2? -2.1:2.1, stage%2?2.9:-2.9];
- const ladders=route.map((x,i)=>({x:x*flip,y0:i*STEP,y1:(i+1)*STEP,kind:(i+stage)%3===1?"ladder":"lift",period:4.8+i%2*.7,offset:i*.63}));
+ const ladders=route.map((x,i)=>({x:x*flip*X_SCALE,y0:i*STEP,y1:(i+1)*STEP,kind:(i+stage)%3===1?"ladder":"lift",period:4.8+i%2*.7,offset:i*.63}));
  const floors=[];
  for(let i=0;i<count;i++){
    const gap=scheme.g[i]||0, y=i*STEP;
    // Gaps never intersect a ladder endpoint; floor zero and boss decks remain solid.
    let segments=[[-EDGE,EDGE]];
    if(i>0&&i<count-1&&gap!==0&&!boss){
-     const x=gap*flip,w=0.78+world*.08;
+     const x=gap*flip*X_SCALE,w=(0.78+world*.08)*X_SCALE;
      if(!ladders.filter(l=>l.y0===y||l.y1===y).some(l=>Math.abs(l.x-x)<w+.45)) segments=[[-EDGE,x-w/2],[x+w/2,EDGE]];
    }
    for(const [a,b] of segments) floors.push({a,b,y,level:i});
  }
  const coins=[];
  for(let i=1;i<count;i++){
-   for(const x of [-3.8,0,3.8]){
+   for(const x of [-3.8*X_SCALE,0,3.8*X_SCALE]){
      if(floors.some(f=>f.level===i&&x>f.a+.25&&x<f.b-.25)) coins.push({x:x+Math.sin(i*1.4+index)*.18,y:i*STEP+.55,kind:"coin",row:i});
    }
  }
@@ -42,10 +42,10 @@ export function levelFor(index) {
  const spinachX=ladders[spinachRow-1].x*.6;
  coins.push({x:spinachX,y:spinachRow*STEP+.65,kind:"spinach",row:spinachRow});
  const manifests=ladders.filter((r,i)=>i===1||i===3||i===ladders.length-2).map(r=>({x:r.x,y:r.y1+.6,kind:"manifest",row:Math.round(r.y1/STEP)}));coins.push(...manifests);
- const springs=stage===2?[{x:-2.9*flip,row:1}]:stage===3?[{x:2.8*flip,row:2}]:[];
- const exit={x:boss?3.6*flip:-ladders.at(-1).x,y:(count-1)*STEP};
- if(Math.abs(exit.x)<.5)exit.x=3.5*flip;
- return {index,world,stage,theme,boss,count,ladders,floors,coins,springs,exit,hazards:[...scheme.haz,2,stage===4?0:2],requiredCargo:manifests.length,top:(count-1)*STEP,limit:Math.round(160-world*5+stage*8),wind:world===4?0.55:0,slip:world===3,flip};
+ const springs=stage===2?[{x:-2.9*flip*X_SCALE,row:1}]:stage===3?[{x:2.8*flip*X_SCALE,row:2}]:[];
+ const exit={x:boss?3.6*flip*X_SCALE:-ladders.at(-1).x,y:(count-1)*STEP};
+ if(Math.abs(exit.x)<.5)exit.x=3.5*flip*X_SCALE;
+ return {index,world,stage,theme,boss,count,ladders,floors,coins,springs,exit,hazards:[...scheme.haz,2,stage===4?0:2],requiredCargo:manifests.length,top:(count-1)*STEP,limit:Math.round(190-world*5+stage*8),wind:world===4?0.55:0,slip:world===3,flip};
 }
 export const TOTAL=WORLDS.length*5;
 export function validateLevel(l){

@@ -22,3 +22,6 @@ npm run check
 The build is a self-contained browser bundle. On Android/iOS run `npx cap sync` after building, then use the corresponding IDE for a native test. Use official test ads on test devices, never click real ads in development. Native device validation, store review, territory rights and publication are separate release steps.
 
 No store submission or signed release bundle is performed by this project. 
+
+## v1.0.1 — scale and clearance
+Deck spacing expanded 2.3 → 3.6 units, deck width 9.4 → 11.2, with the same hero scale. Wider lift cages, ladders, and gates match the sailor. Floating X-shaped braces removed, leaving connected structure. Normal jumps stop underneath an overhead deck; spring pads are the intentional high-jump route. All 30 campaign stages are regression-tested with the widened geometry.
