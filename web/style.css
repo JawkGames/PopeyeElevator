@@ -5,3 +5,13 @@
 .hero-cover{display:block;width:100%;aspect-ratio:2.048/1;border:1px solid #e5be72;border-radius:12px;box-shadow:0 4px 18px #06172288;object-fit:cover;}
 
 .arrow{display:grid;place-items:center;}
+
+/* Jawk Games: existing cover, progress-driven colour reveal, browser-only fullscreen. */
+#jawk-loading-cover{position:relative;width:min(88vw,430px);aspect-ratio:16/9;margin:0 auto;overflow:hidden;border:1px solid #fff2c799;border-radius:18px;background:#182d3d;--load:0%}
+#jawk-loading-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#jawk-loading-cover .mono{filter:grayscale(1)}#jawk-loading-cover .colour{clip-path:inset(0 calc(100% - var(--load)) 0 0)}
+#jawk-fullscreen{position:fixed;z-index:8;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:44px;height:44px;border-radius:12px;border:1px solid #e7e8d3a8;background:linear-gradient(#527e84,#173d54);color:#fff3d8;font-size:28px;line-height:1;box-shadow:0 3px 8px #102b435c;touch-action:manipulation}
+#jawk-fullscreen[aria-pressed="true"]{background:linear-gradient(#527e84,#28745c)}
+#jawk-fullscreen:focus-visible{outline:2px solid #fff8ad;outline-offset:2px}
+.jawk-native #jawk-fullscreen{display:none!important}
+.jawk-language-list{display:grid;gap:9px}.jawk-language-list button{min-height:44px}
